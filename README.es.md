@@ -8,6 +8,8 @@
 
 Landing y guía paso a paso (PT/EN/ES): **https://inematds.github.io/atende-academia/guia/** · [English](https://inematds.github.io/atende-academia/guia/en/) · [Español](https://inematds.github.io/atende-academia/guia/es/)
 
+🎬 Video: https://www.youtube.com/watch?v=QTVyy0F8ZSU
+
 Atención al alumno de un gimnasio o estudio pequeño, en Python 3 solo con biblioteca estándar (HTTP + SQLite): alumnos y planes, clases colectivas con reserva y lista de espera, check-in y reactivación, ficha de entrenamiento, **explicación animada de ejercicios**, evaluación física, conversación por chat web y WhatsApp (Evolution API), equipo por Telegram, LGPD y exportación al Panel de Recuperación del Raio-X de Margem.
 
 **Estado (19/10/2026): v0.11.0 — implementación completa; 99/99 pruebas, `LIMITES OK`. Telegram, páginas `/` y `/equipe`, Docker y `tools/render-exercicios` entregados.** Ver "Cómo ejecutarlo en tu entorno".

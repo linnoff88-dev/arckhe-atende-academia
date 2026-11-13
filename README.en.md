@@ -8,6 +8,8 @@
 
 Landing page and step-by-step guide (PT/EN/ES): **https://inematds.github.io/atende-academia/guia/** · [English](https://inematds.github.io/atende-academia/guia/en/) · [Español](https://inematds.github.io/atende-academia/guia/es/)
 
+🎬 Video: https://www.youtube.com/watch?v=QTVyy0F8ZSU
+
 Member service for a small gym or studio, in Python 3 using only the standard library (HTTP + SQLite): members and plans, group classes with booking and waitlist, check-in and reactivation, workout sheets, **animated exercise explanations**, physical assessment, conversation through web chat and WhatsApp (Evolution API), staff via Telegram, LGPD (Brazilian data protection law) and export to the Recovery Panel of Raio-X de Margem.
 
 **Status (10/19/2026): v0.11.0 — implementation complete; 99/99 tests, `LIMITES OK`. Telegram, the `/` and `/equipe` pages, Docker and `tools/render-exercicios` delivered.** See "How to run in your environment".
