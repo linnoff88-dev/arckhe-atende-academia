@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Atende Academia](guia/assets/banner.jpg)](https://inematds.github.io/atende-academia/guia/)
+[![Atende Academia](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/atende-academia/guia/)
 
 ## 📖 Guía de uso
 
-Landing y guía paso a paso (PT/EN/ES): **https://inematds.github.io/atende-academia/guia/** · [English](https://inematds.github.io/atende-academia/guia/en/) · [Español](https://inematds.github.io/atende-academia/guia/es/)
+Landing y guía paso a paso (PT/EN/ES): **https://linnoff88-dev.github.io/atende-academia/guia/** · [English](https://linnoff88-dev.github.io/atende-academia/guia/en/) · [Español](https://linnoff88-dev.github.io/atende-academia/guia/es/)
 
 🎬 Video: https://www.youtube.com/watch?v=QTVyy0F8ZSU
 
@@ -40,7 +40,7 @@ El sistema está **implementado**: v0.11.0, 99/99 pruebas, `LIMITES OK` y verifi
 ### 1. Clonar y comprobar
 
 ```sh
-git clone https://github.com/inematds/atende-academia && cd atende-academia
+git clone https://github.com/linnoff88-dev/atende-academia && cd atende-academia
 python3 -m pytest -q tests/ | tail -n 1                          # 99 passed
 bash longrun/2026-10-05-academia-v1/verificar-limites.sh          # LIMITES OK al cierre; hoy marca solo guia/ y README.en/es (docs posteriores)
 ```

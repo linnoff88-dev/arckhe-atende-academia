@@ -71,7 +71,7 @@ Dias da semana: `seg ter qua qui sex sab dom`. `planos[].aulas`: `null` = ilimit
 - `pagamento` ∈ `pendente` | `pago`; nasce `pendente`; `POST /api/matriculas/{id}/pagamento {pago: bool}` → 200 com a matrícula. **Só status manual**: nenhuma cobrança, Pix ou PSP no v1.
 - Situação guardada: `ativa` (padrão), `trancada` (`POST /api/matriculas/{id}/trancar` → 200), de volta a `ativa` (`POST .../destrancar` → 200; trancar **não** estende o `fim` no v1), `cancelada` (`POST .../cancelar` → 200; grava `cancelada_em` = hoje; irreversível: qualquer ação sobre matrícula cancelada → 409). `trancar` sobre matrícula já trancada e `destrancar` sobre matrícula não trancada → 409.
 - **`status`** nas respostas (calculado): `cancelada` se cancelada; senão `trancada` se trancada; senão `vencida` se `hoje > fim`; senão `ativa`.
-- **Matrícula ativa numa data D** = situação `ativa` e `inicio ≤ D ≤ fim`. Se houver mais de uma, vale a de maior `fim` (desempate: maior `id`). É ela que autoriza reserva (seção 4) e check-in (seção 5) e que consome créditos.
+- **Matrícula ativa numa data D** = situação `ativa` e `inicio ≤ D ≤ fim`. Se houver mais de uma, vale a de maior `fim` (desempate: maior `id`). é ela que autoriza reserva (seção 4) e check-in (seção 5) e que consome créditos.
 - **Motivo** de recusa (422 `{"motivo": ...}`) quando não há matrícula ativa em D, avaliado nesta ordem sobre as matrículas **não canceladas** do aluno: nenhuma → `sem_matricula`; alguma cobre D mas está trancada → `matricula_trancada`; nenhuma cobre D (vencidas ou ainda não iniciadas) → `matricula_vencida`.
 - `GET /api/alunos/{id}/matriculas` [R] → `{"matriculas": [...]}` em ordem de `id`.
 - **Aviso de vencimento** (`POST /api/tarefas/rodar`, seção 12): matrícula com situação `ativa` cujo `fim − vencimento_aviso_dias ≤ hoje ≤ fim` e que ainda não recebeu aviso → mensagem `tipo: "vencimento"` com `referencia_id` = id da matrícula; texto contém o nome do plano e `DD/MM` do `fim`. **Uma vez por matrícula.** Não depende de `consentimento_marketing`; aluno `nao_contatar` não recebe (a mensagem não é criada).
@@ -274,7 +274,7 @@ Nos fluxos (9 e 10): número inválido → repete as opções; `cancelar` dentro
 | `promessa_resultado` | `garantido`, `garantia de resultado`, `resultado garantido`, `100%` |
 | `antes_depois` | `antes e depois` |
 
-É o **mínimo comum seguro** (promessa de resultado e "antes e depois"). As regras específicas do CREF/CONFEF para publicidade de educação física **não foram pesquisadas no Raio-X**: não há artigo citado aqui de propósito; o dono confirma antes de publicar campanha (`docs/DECISOES-ABERTAS.md`, ⚠).
+é o **mínimo comum seguro** (promessa de resultado e "antes e depois"). As regras específicas do CREF/CONFEF para publicidade de educação física **não foram pesquisadas no Raio-X**: não há artigo citado aqui de propósito; o dono confirma antes de publicar campanha (`docs/DECISOES-ABERTAS.md`, ⚠).
 
 ## 14. Exportação para o Raio-X (Painel de Recuperação)
 

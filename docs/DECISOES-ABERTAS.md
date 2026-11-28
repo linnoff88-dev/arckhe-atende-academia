@@ -4,7 +4,7 @@ Cada item tem uma **proposta padrão já aplicada** na spec e nos testes. Respon
 
 | # | Decisão | Proposta padrão (aplicada) | Por quê |
 |---|---|---|---|
-| 1 | Nome do projeto / repo | `atende-academia` (pasta e futuro repo `inematds/atende-academia`) | regra: repo = nome da pasta |
+| 1 | Nome do projeto / repo | `atende-academia` (pasta e futuro repo `linnoff88-dev/atende-academia`) | regra: repo = nome da pasta |
 | 2 ⚠ | Linguagem | **Python 3, só biblioteca padrão** (`http.server` + `sqlite3`) | mesmo molde do atende-clinica (93/93); testes caixa-preta não prendem a linguagem, mas `verificar-limites.sh`, `goal.md` e `prompt.md` assumem Python |
 | 3 | Canais | chat web + **WhatsApp pela Evolution API** (simulado quando não configurado); equipe pelo **Telegram** e pela página `/equipe` | igual ao atende-clinica (decisão do Nei em 05/10) |
 | 4 ⚠ | Cobrança | **só status manual** `pago/pendente` marcado pela equipe + aviso de vencimento; nenhum Pix, cartão, PSP ou Pix Automático (§3.3, §16) | PSP = portão humano; o Raio-X recomenda plano/assinatura só depois da agenda organizada |
@@ -31,7 +31,7 @@ Cada item tem uma **proposta padrão já aplicada** na spec e nos testes. Respon
 - Isto é **produto para implantar** (via kit do Raio-X) ou **projeto aberto/curso**? Muda o que vem depois do v1 (guia, licença), não o v1.
 - **MP4 no WhatsApp:** a Evolution baixa o vídeo pela URL pública (`PUBLIC_URL/exercicios/<id>.mp4`), então o v1 exige HTTPS público para esse caminho. Sem isso o aluno recebe o link da página (que também funciona no navegador do celular). Quer os MP4 gerados já no v1 (precisa Node + Chromium na máquina de build) ou deixa só o link?
 - **CREF/CONFEF:** quais regras de publicidade a academia já segue? (decisão 5 — eu acrescento códigos na trava.)
-- Quer a **página da equipe** só funcional (padrão) ou já com o visual INEMA?
+- Quer a **página da equipe** só funcional (padrão) ou já com o visual ARCKHé AI?
 - Plano de **aulas avulsas**: o crédito vale por reserva (padrão) ou por check-in?
 
 ## Resposta do dono (19/10/2026)

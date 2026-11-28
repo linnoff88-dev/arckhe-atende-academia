@@ -13,7 +13,7 @@ def fila(api):
 
 def test_faq_responde_exatamente(api):
     assert api.msg(TEL, "Oi, qual o horario de funcionamento?") == "Segunda a sexta das 6h às 22h, sábado das 8h às 12h."
-    assert api.msg(TEL, "Onde fica a academia de vocês?") == "Rua das Palmeiras, 200, Água Verde, Curitiba."
+    assert api.msg(TEL, "Onde fica a academia de vocês?") == "Rua das Palmeiras, 200, água Verde, Curitiba."
     assert api.msg(TEL, "tem estacionamento aí?") == "Temos estacionamento próprio para 20 carros, sem custo."
 
 

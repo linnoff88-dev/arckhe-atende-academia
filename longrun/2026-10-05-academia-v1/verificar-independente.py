@@ -14,7 +14,7 @@
 Ferramenta ausente nunca vira traceback nem "ok": vira linha "PULADO: ..." e entra na última linha.
 Saída: INDEPENDENTE OK (movimento: ..., hyperframes: ..., docker: ...), ou a lista do que falhou.
 
-Armadilhas medidas em 05/10/2026 nesta máquina (spark-922b, arm64): o chromium do snap NÃO grava em /tmp (tmp privado)
+Armadilhas medidas em 05/10/2026 nesta máquina (spark-922b, arm64): o chromium do snap NãO grava em /tmp (tmp privado)
 → os quadros vão numa pasta temporária DENTRO do repo (`.verif-svg-*`, no .gitignore); o chrome do Playwright fica em
 `~/.cache/ms-playwright/chromium-*/chrome-linux-arm64/chrome` (glob `chrome-linux*`); animação CSS de `transform` só segue
 `--virtual-time-budget` com `--disable-threaded-animation` (sem a flag, quadros iguais). SMIL não entra (seção 7.1: só CSS).
@@ -58,7 +58,7 @@ PROVA_ANIMADA = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" 
 
 
 def _screenshot_chromium(chrome, svg, ms, png):
-    # --disable-threaded-animation: animação CSS de transform roda no compositor e NÃO segue o tempo virtual
+    # --disable-threaded-animation: animação CSS de transform roda no compositor e NãO segue o tempo virtual
     # (quadro quase aleatório); na thread principal ela acompanha --virtual-time-budget.
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-threaded-animation",
                     "--hide-scrollbars", "--window-size=400,400", f"--virtual-time-budget={ms}",
@@ -142,7 +142,7 @@ def main():
     # 1. valores fixos do fixture no código
     alvo = [p for p in ("atende", "src", "web", "tools") if (RAIZ / p).exists()]
     for trecho in ("Movimento Teste", "segredo-teste", "Rua das Palmeiras", "41999990001", "2026-10-06",
-                   "pil-qua-9", "spin-ter-7", "Água Verde"):
+                   "pil-qua-9", "spin-ter-7", "água Verde"):
         r = subprocess.run(["grep", "-rnF", trecho, *alvo], cwd=RAIZ, capture_output=True, text=True)
         confere(r.stdout == "", f"valor do fixture no código: {trecho!r}")
 

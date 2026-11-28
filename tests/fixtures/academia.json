@@ -87,7 +87,7 @@
   ],
   "faq": [
     {"id": "funcionamento", "perguntas": ["qual o horário de funcionamento", "que horas abre"], "resposta": "Segunda a sexta das 6h às 22h, sábado das 8h às 12h."},
-    {"id": "endereco", "perguntas": ["qual o endereço da academia", "onde fica a academia"], "resposta": "Rua das Palmeiras, 200, Água Verde, Curitiba."},
+    {"id": "endereco", "perguntas": ["qual o endereço da academia", "onde fica a academia"], "resposta": "Rua das Palmeiras, 200, água Verde, Curitiba."},
     {"id": "estacionamento", "perguntas": ["tem estacionamento"], "resposta": "Temos estacionamento próprio para 20 carros, sem custo."}
   ]
 }
