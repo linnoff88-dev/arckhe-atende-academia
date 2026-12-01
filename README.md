@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Atende Academia](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-academia/guia/)
+[![Atende Academia](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-academia/guia/index.html)
 
 ## 📖 Guia de uso
 
