@@ -31,7 +31,7 @@ Cada item tem uma **proposta padrão já aplicada** na spec e nos testes. Respon
 - Isto é **produto para implantar** (via kit do Raio-X) ou **projeto aberto/curso**? Muda o que vem depois do v1 (guia, licença), não o v1.
 - **MP4 no WhatsApp:** a Evolution baixa o vídeo pela URL pública (`PUBLIC_URL/exercicios/<id>.mp4`), então o v1 exige HTTPS público para esse caminho. Sem isso o aluno recebe o link da página (que também funciona no navegador do celular). Quer os MP4 gerados já no v1 (precisa Node + Chromium na máquina de build) ou deixa só o link?
 - **CREF/CONFEF:** quais regras de publicidade a academia já segue? (decisão 5 — eu acrescento códigos na trava.)
-- Quer a **página da equipe** só funcional (padrão) ou já com o visual ARCKHé AI?
+- Quer a **página da equipe** só funcional (padrão) ou já com o visual ARCKHÉ AI?
 - Plano de **aulas avulsas**: o crédito vale por reserva (padrão) ou por check-in?
 
 ## Resposta do dono (19/10/2026)

@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atende Academia — sistema abierto de atención de gimnasio: planes, clases con cupos, check-in, rutina de entrenamiento y ejercicios animados</title>
 <meta name="description" content="Sistema abierto de atención de gimnasio o estudio, listo para ejecutar: v0.11.0, 99/99 pruebas de aceptación, chat web, WhatsApp (Evolution) y equipo en Telegram, Docker para VPS. Construido por un agente a partir de especificación, pruebas congeladas y ejecución larga.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/atende-academia/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/atende-academia/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/atende-academia/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -82,7 +83,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -106,9 +107,9 @@
   <a class="brand" href="#top"><span class="emoji">🏋️</span> Atende Academia</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="arckhe" href="https://linnoff88-dev.github.io" target="_blank" rel="noopener">ARCKHé AI.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-atende-academia" target="_blank" rel="noopener">ARCKHÉ AI.CLUB</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://arckhe.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-atende-academia" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">Qué es</a>
@@ -118,7 +119,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/atende-academia" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-atende-academia" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -131,10 +132,10 @@
       <p class="lead">La atención de un gimnasio o estudio pequeño, lista para ejecutar en tu entorno: planes y matrícula, clases con cupos y lista de espera, check-in, rutina de entrenamiento, ejercicios animados y el equipo en Telegram. <strong>Implementado: v0.11.0, 99 de 99 pruebas, Docker para el VPS. Solo falta lo que es tuyo: credenciales, datos reales y el despliegue.</strong></p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/atende-academia" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-atende-academia" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner de Atende Academia: planes y matrícula, clases con cupos y lista de espera, check-in, rutina de entrenamiento, ejercicios animados y equipo en Telegram"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner de Atende Academia: planes y matrícula, clases con cupos y lista de espera, check-in, rutina de entrenamiento, ejercicios animados y equipo en Telegram"></figure>
   </div>
 </header>
 
@@ -142,19 +143,19 @@
   <span class="chip">Video</span>
   <h2>Míralo en video</h2>
   <p class="sub">El proyecto explicado en pocos minutos.</p>
-  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#272730)"><iframe src="https://www.youtube.com/embed/QTVyy0F8ZSU" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
+  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/QTVyy0F8ZSU" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
 </div></section>
 
 
 <section id="oque"><div class="wrap">
   <span class="chip">Qué es</span>
   <h2>Un sistema listo, construido del contrato a las 99 pruebas en verde</h2>
-  <p class="sub">El repositorio trae la aplicación funcionando (<code>./atende</code>), el contrato de lo que hace, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. Lo construyó un agente (Claude Code y Codex, por suscripción) hasta 99 de 99 pruebas, <code>LIMITES OK</code> y la verificación independiente aprobada. Su hermano <a href="https://linnoff88-dev.github.io/atende-fisioterapia/guia/es/" target="_blank" rel="noopener">Atende Fisioterapia</a> sigue el mismo molde, y <code>atende-clinica</code>, que vino antes, se hizo exactamente así y cerró 93 de 93 pruebas.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Planes con estado de pago manual, clases grupales con cupos y lista de espera, check-in y reactivación con consentimiento, rutina de entrenamiento, evaluación física como dato sensible y equipo en Telegram" loading="lazy" style="width:100%;display:block"></figure>
+  <p class="sub">El repositorio trae la aplicación funcionando (<code>./atende</code>), el contrato de lo que hace, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. Lo construyó un agente (Claude Code y Codex, por suscripción) hasta 99 de 99 pruebas, <code>LIMITES OK</code> y la verificación independiente aprobada. Su hermano <a href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/" target="_blank" rel="noopener">Atende Fisioterapia</a> sigue el mismo molde, y <code>atende-clinica</code>, que vino antes, se hizo exactamente así y cerró 93 de 93 pruebas.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Planes con estado de pago manual, clases grupales con cupos y lista de espera, check-in y reactivación con consentimiento, rutina de entrenamiento, evaluación física como dato sensible y equipo en Telegram" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🏋️ El sistema</h3><p>Alumnos y planes, clases grupales con reserva, check-in y la rutina de entrenamiento del profesor. En el centro está la <strong>clase con cupos</strong>: reserva con límite, lista de espera con oferta automática y falta automática. Python 3 solo con la biblioteca estándar y SQLite, un gimnasio por instalación.</p></div>
     <div class="card"><h3>📦 Cómo se hizo</h3><p>Especificación de 23 secciones (0 a 22), 99 pruebas de caja negra, 20 decisiones propuestas, mapa hacia Raio-X, prompts para <code>/goal</code> y para el loop headless, y las salvaguardas que congelaron el contrato. Antes de la implementación, un validador adversarial revisó todo y encontró 10 problemas, 2 de los cuales habrían frenado a un implementador honesto. Todo eso sigue en el repo para quien quiera rehacerlo o adaptarlo.</p></div>
-    <div class="card"><h3>📈 Fuente: Raio-X de Margem</h3><p>La falta sin aviso, el horario ocioso y el alumno que desaparece son las fugas que ataca el sistema. El sistema devuelve seis números del mes al panel de <a href="https://linnoff88-dev.github.io/raio-x-margem/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>, que es la fuente de las reglas de negocio. Allí no existe un paquete de gimnasio: el sistema usa el modelo genérico de servicios con agenda, y cada mapeo es una premisa.</p></div>
+    <div class="card"><h3>📈 Fuente: Raio-X de Margem</h3><p>La falta sin aviso, el horario ocioso y el alumno que desaparece son las fugas que ataca el sistema. El sistema devuelve seis números del mes al panel de <a href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>, que es la fuente de las reglas de negocio. Allí no existe un paquete de gimnasio: el sistema usa el modelo genérico de servicios con agenda, y cada mapeo es una premisa.</p></div>
   </div>
   <div class="grid g3" style="margin-top:16px">
     <div class="card"><h3>💳 Plan y matrícula, pago manual</h3><p>Planes mensual, trimestral, anual y clases sueltas, con precio y vigencia. La matrícula es <code>ativa</code>, <code>vencida</code>, <code>trancada</code> o <code>cancelada</code> (activa, vencida, congelada, cancelada). El pago es solo un <strong>estado manual</strong> (<code>pago</code> o <code>pendente</code>, pagado o pendiente) marcado por el equipo, más el aviso de vencimiento. Ningún Pix, tarjeta ni intermediario de pago en la v1.</p></div>
@@ -235,7 +236,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clona el repositorio y comprueba las pruebas</h3>
     <p>El sistema ya está en el repo (<code>./atende</code>, v0.11.0). Comprueba que toda la suite pasa y que las salvaguardas están intactas.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/atende-academia</span> && <span class="k">cd</span> atende-academia
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-atende-academia</span> && <span class="k">cd</span> atende-academia
 <span class="k">python3</span> -m pytest -q tests/ | tail -n 1                          <span class="c"># 99 passed</span>
 <span class="k">bash</span> longrun/2026-10-05-academia-v1/verificar-limites.sh               <span class="c"># LIMITES OK al cierre; hoy marca solo guia/ y README.en/es (docs posteriores)</span></pre>
   </div></div>
@@ -278,7 +279,7 @@
 
   <div class="step"><div class="b">7</div><div>
     <h3>Cómo se construyó (y cómo rehacerlo o adaptarlo)</h3>
-    <p>El sistema se construyó así: se respondieron las decisiones, el contrato y las pruebas se congelaron por hash (<code>congelar.sh</code>) y un agente trabajó en ejecución larga, con el método <a href="https://linnoff88-dev.github.io/execucao-longa/guia/es/" target="_blank" rel="noopener">execucao-longa</a>, hasta <code>99 passed</code> y <code>LIMITES OK</code>, con <code>state.md</code>, <code>progress.md</code> y <code>failures.md</code> registrando cada ciclo. ¿Quieres cambiar una regla marcada con ⚠ o llevar el molde a otro negocio? El método sigue en el repo: edita <code>docs/ESPECIFICACAO.md</code> y <code>tests/</code>, congela de nuevo y ejecuta el loop headless de Codex o el <code>/goal</code> en Claude Code, siguiendo los prompts de <code>longrun/2026-10-05-academia-v1/</code>.</p>
+    <p>El sistema se construyó así: se respondieron las decisiones, el contrato y las pruebas se congelaron por hash (<code>congelar.sh</code>) y un agente trabajó en ejecución larga, con el método <a href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/" target="_blank" rel="noopener">execucao-longa</a>, hasta <code>99 passed</code> y <code>LIMITES OK</code>, con <code>state.md</code>, <code>progress.md</code> y <code>failures.md</code> registrando cada ciclo. ¿Quieres cambiar una regla marcada con ⚠ o llevar el molde a otro negocio? El método sigue en el repo: edita <code>docs/ESPECIFICACAO.md</code> y <code>tests/</code>, congela de nuevo y ejecuta el loop headless de Codex o el <code>/goal</code> en Claude Code, siguiendo los prompts de <code>longrun/2026-10-05-academia-v1/</code>.</p>
 <pre><span class="k">bash</span> longrun/2026-10-05-academia-v1/congelar.sh
 <span class="k">~/projetos/execucao-longa/tools/loop-longrun.sh</span> longrun/2026-10-05-academia-v1   <span class="c"># o /goal: prompt-goal-claude.md</span></pre>
   </div></div>
@@ -311,7 +312,7 @@ test_lgpd_raiox.py             3</pre></div>
     <div class="card"><h3>Validado por un agente adversarial</h3><p>Un validador que no vio la planificación comparó pruebas con especificación e intentó burlar las salvaguardas. Encontró y corrigió 10 problemas: 2 bloqueaban la ejecución, 5 estorbaban y 3 eran cosméticos. El principal: la especificación aceptaba SMIL, y el render de HyperFrames no tiene adaptador SMIL, medido en un render real. El relato completo está en <code>docs/VALIDACAO.md</code> y cada corrección tiene una línea en <code>FALHAS.md</code>.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>Las reglas de negocio vienen de Raio-X</h3><p>Falta sin aviso, horario ocioso, alumno que no vuelve y recepción atada a la agenda: <code>docs/MAPA-RAIO-X.md</code> vincula cada fuga del paquete de servicios con una pieza de la v1 o con el motivo de quedar fuera. Raio-X no trae cifras de mercado de gimnasios, así que faltas, ocupación y renovación quedan como premisa para medir en tu propio gimnasio. Detalles en la <a href="https://linnoff88-dev.github.io/raio-x-margem/guia/es/" target="_blank" rel="noopener">guía de Raio-X de Margem</a>.</p></div>
+    <div class="card"><h3>Las reglas de negocio vienen de Raio-X</h3><p>Falta sin aviso, horario ocioso, alumno que no vuelve y recepción atada a la agenda: <code>docs/MAPA-RAIO-X.md</code> vincula cada fuga del paquete de servicios con una pieza de la v1 o con el motivo de quedar fuera. Raio-X no trae cifras de mercado de gimnasios, así que faltas, ocupación y renovación quedan como premisa para medir en tu propio gimnasio. Detalles en la <a href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/" target="_blank" rel="noopener">guía de Raio-X de Margem</a>.</p></div>
     <div class="card"><h3>Reglas brasileñas incorporadas</h3><p>La LGPD (aviso de vencimiento, espera y clase cancelada como ejecución del contrato; reactivación y campaña solo con consentimiento; evaluación física como dato sensible; exportar y anonimizar) y el <code>192</code> para emergencias. La regla del consejo profesional (CREF/CONFEF) todavía no se investigó. Fuera de Brasil, cámbialo por la ley de privacidad, el consejo profesional y el número de emergencia locales.</p></div>
   </div>
 </div></section>
@@ -319,7 +320,7 @@ test_lgpd_raiox.py             3</pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Dónde está y hacia dónde va</h2>
-  <p class="sub">El plan se validó y la implementación está hecha: v0.11.0, 99 de 99 pruebas, construida con el método <a href="https://linnoff88-dev.github.io/execucao-longa/guia/es/" target="_blank" rel="noopener">execucao-longa</a>. <code>atende-clinica</code> siguió el mismo camino y cerró 93 de 93. Lo que falta ahora es del dueño.</p>
+  <p class="sub">El plan se validó y la implementación está hecha: v0.11.0, 99 de 99 pruebas, construida con el método <a href="https://linnoff88-dev.github.io/arckhe-atende-academia/guia/es/" target="_blank" rel="noopener">execucao-longa</a>. <code>atende-clinica</code> siguió el mismo camino y cerró 93 de 93. Lo que falta ahora es del dueño.</p>
   <div class="phase"><div class="tag">Plan ✅</div><div class="d"><strong>Especificación, pruebas y salvaguardas validadas</strong><span>Contrato de 23 secciones, 99 pruebas de aceptación, 20 decisiones propuestas, mapa hacia Raio-X y validación adversarial concluida el 05/10/2026.</span></div></div>
   <div class="phase"><div class="tag">Implementación ✅</div><div class="d"><strong>Sistema implementado y verificado</strong><span>Contrato congelado y agente en ejecución larga hasta <code>99 passed</code> y <code>LIMITES OK</code>. Verificación independiente aprobada (movimiento de los SVG en Chromium, <code>docker build</code> y healthcheck). Telegram, las páginas <code>/</code> y <code>/equipe</code>, Docker y <code>tools/render-exercicios</code> entregados el 19/10/2026.</span></div></div>
   <div class="phase"><div class="tag">Videos</div><div class="d"><strong>MP4 de los ejercicios, en tu máquina (opcional)</strong><span>El script está listo, pero el render todavía no se ha ejecutado. Ejecutar <code>tools/render-exercicios</code> una vez, con HyperFrames instalado, y publicar los archivos junto con <code>PUBLIC_URL</code>.</span></div></div>
@@ -331,8 +332,8 @@ test_lgpd_raiox.py             3</pre></div>
   <div class="wrap">
     <div class="pill">Python 3 · biblioteca estándar</div><div class="pill">SQLite</div><div class="pill">Docker</div><div class="pill">Evolution API</div><div class="pill">Telegram</div><div class="pill">LGPD</div>
     <p style="margin-top:18px">Atende Academia · sistema abierto · v0.11.0 ·
-      <a href="https://github.com/linnoff88-dev/atende-academia">linnoff88-dev/atende-academia</a> ·
-      <a href="https://linnoff88-dev.github.io">ARCKHé AI.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/arckhe-atende-academia">linnoff88-dev/atende-academia</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-atende-academia">ARCKHÉ AI.CLUB</a></p>
   </div>
 </footer>
 
