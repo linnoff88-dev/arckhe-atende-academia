@@ -1,107 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equipe · Atendimento</title>
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #f5f7f8; color: #193f50; font: 1rem/1.5 system-ui, sans-serif; }
-header { background: #193f50; color: #fff; padding: .9rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-header h1 { font-size: 1.25rem; margin: 0; flex: 1; }
-main { max-width: 76rem; margin: auto; padding: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
-section { background: #fff; border: 1px solid #d7e1e5; border-radius: .75rem; padding: 1rem; min-width: 0; }
-h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
-input, select, textarea { font: inherit; padding: .4rem .55rem; border: 1px solid #b7c6cd; border-radius: .4rem; background: #fff; color: inherit; max-width: 100%; }
-textarea { width: 100%; min-height: 4rem; }
-button { font: inherit; padding: .4rem .8rem; border: 0; border-radius: .4rem; background: #bd5b16; color: #fff; cursor: pointer; }
-button.sec { background: #e8eff2; color: #193f50; }
-:focus-visible { outline: 3px solid #bd5b16; outline-offset: 2px; }
-form { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-th, td { text-align: left; padding: .3rem .35rem; border-bottom: 1px solid #e8eff2; vertical-align: top; }
-.lista { max-height: 22rem; overflow: auto; }
-.aviso { color: #9a3412; font-size: .9rem; min-height: 1.2em; }
-.alta { color: #b91c1c; font-weight: 700; }
-pre { white-space: pre-wrap; font-size: .85rem; background: #f5f7f8; padding: .5rem; border-radius: .4rem; }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<header>
-<h1>Equipe da academia</h1>
-<label for="token">Token</label>
-<input id="token" type="password" autocomplete="current-password">
-<button id="entrar" type="button">Entrar</button>
-<input id="dia" type="date" aria-label="Dia">
-</header>
-<p class="aviso" id="geral" role="status" style="padding:0 1rem"></p>
-<main>
-<section id="grade"><h2>Grade do dia</h2><div class="lista"><table><thead><tr><th>Hora</th><th>Aula</th><th>Professor</th><th>Vagas</th><th></th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="reservas"><h2>Reservas do dia</h2>
-<form data-acao="reservar"><input name="aluno_id" placeholder="id do aluno" size="8" required><input name="aula_id" placeholder="id da aula" size="12" required><button>Reservar</button></form>
-<div class="lista"><table><thead><tr><th>Hora</th><th>Aluno</th><th>Aula</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="checkins"><h2>Check-in</h2>
-<form data-acao="checkin"><input name="codigo" placeholder="código do aluno" inputmode="numeric" required><button>Registrar</button></form>
-<div class="lista"><table><thead><tr><th>Quando</th><th>Aluno</th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="alunos"><h2>Alunos e matrículas</h2>
-<form data-acao="buscar"><input name="busca" placeholder="nome, telefone ou código"><button class="sec">Buscar</button></form>
-<form data-acao="aluno"><input name="nome" placeholder="nome" required><input name="telefone" placeholder="telefone" required><label><input type="checkbox" name="consentimento_marketing"> aceita campanhas</label><button>Cadastrar</button></form>
-<form data-acao="matricula"><input name="aluno_id" placeholder="id do aluno" size="8" required><select name="plano"></select><button>Matricular</button></form>
-<div class="lista"><table><thead><tr><th>Id</th><th>Nome</th><th>Telefone</th><th>Código</th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="planos"><h2>Planos</h2><div class="lista"><table><thead><tr><th>Plano</th><th>Preço</th><th>Vigência</th><th>Aulas</th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="fichas"><h2>Fichas de treino</h2>
-<form data-acao="ficha-ver"><input name="aluno_id" placeholder="id do aluno" size="8" required><button class="sec">Abrir ficha</button></form>
-<textarea name="ficha" aria-label="Ficha em JSON" placeholder='{"treinos": [{"nome": "A", "itens": [{"exercicio": "agachamento", "series": 3, "repeticoes": 12}]}]}'></textarea>
-<button type="button" data-acao="ficha-salvar">Salvar ficha</button></section>
-
-<section id="biblioteca"><h2>Biblioteca de exercícios</h2><div class="lista"><table><thead><tr><th>Exercício</th><th>Grupo</th><th>Animação</th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="fila-humano"><h2>Atendimento humano</h2><div class="lista"><table><thead><tr><th>#</th><th>Aluno</th><th>Motivo</th><th></th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="saida"><h2>Caixa de saída</h2><div class="lista"><table><thead><tr><th>Tipo</th><th>Telefone</th><th>Texto</th><th>Status</th></tr></thead><tbody></tbody></table></div></section>
-
-<section id="campanhas"><h2>Campanha</h2>
-<form data-acao="campanha"><textarea name="texto" required placeholder="Só vai para quem aceitou campanhas."></textarea><button>Enviar campanha</button></form></section>
-
-<section id="raiox"><h2>Raio-X do mês</h2>
-<form data-acao="raiox"><input name="mes" type="month" required><button class="sec">Calcular</button></form><pre></pre></section>
-</main>
-<script>
-(function () {
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Equipe · Atendimento</title> <style>*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#193f50;font:1rem/1.5 system-ui,sans-serif}header{background:#193f50;color:#fff;padding:.9rem 1rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}header h1{font-size:1.25rem;margin:0;flex:1}main{max-width:76rem;margin:auto;padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1rem}section{background:#fff;border:1px solid #d7e1e5;border-radius:.75rem;padding:1rem;min-width:0}h2{font-size:1.1rem;margin:0 0 .6rem}input,select,textarea{font:inherit;padding:.4rem .55rem;border:1px solid #b7c6cd;border-radius:.4rem;background:#fff;color:inherit;max-width:100%}textarea{width:100%;min-height:4rem}button{font:inherit;padding:.4rem .8rem;border:0;border-radius:.4rem;background:#bd5b16;color:#fff;cursor:pointer}button.sec{background:#e8eff2;color:#193f50}:focus-visible{outline:3px solid #bd5b16;outline-offset:2px}form{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:.3rem .35rem;border-bottom:1px solid #e8eff2;vertical-align:top}.lista{max-height:22rem;overflow:auto}.aviso{color:#9a3412;font-size:.9rem;min-height:1.2em}.alta{color:#b91c1c;font-weight:700}pre{white-space:pre-wrap;font-size:.85rem;background:#f5f7f8;padding:.5rem;border-radius:.4rem}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header> <h1>Equipe da academia</h1> <label for="token">Token</label> <input id="token" type="password" autocomplete="current-password"> <button id="entrar" type="button">Entrar</button> <input id="dia" type="date" aria-label="Dia"> </header> <p class="aviso" id="geral" role="status" style="padding:0 1rem"></p> <main> <section id="grade"><h2>Grade do dia</h2><div class="lista"><table><thead><tr><th>Hora</th><th>Aula</th><th>Professor</th><th>Vagas</th><th></th></tr></thead><tbody></tbody></table></div></section> <section id="reservas"><h2>Reservas do dia</h2> <form data-acao="reservar"><input name="aluno_id" placeholder="id do aluno" size="8" required><input name="aula_id" placeholder="id da aula" size="12" required><button>Reservar</button></form> <div class="lista"><table><thead><tr><th>Hora</th><th>Aluno</th><th>Aula</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></section> <section id="checkins"><h2>Check-in</h2> <form data-acao="checkin"><input name="codigo" placeholder="código do aluno" inputmode="numeric" required><button>Registrar</button></form> <div class="lista"><table><thead><tr><th>Quando</th><th>Aluno</th></tr></thead><tbody></tbody></table></div></section> <section id="alunos"><h2>Alunos e matrículas</h2> <form data-acao="buscar"><input name="busca" placeholder="nome, telefone ou código"><button class="sec">Buscar</button></form> <form data-acao="aluno"><input name="nome" placeholder="nome" required><input name="telefone" placeholder="telefone" required><label><input type="checkbox" name="consentimento_marketing"> aceita campanhas</label><button>Cadastrar</button></form> <form data-acao="matricula"><input name="aluno_id" placeholder="id do aluno" size="8" required><select name="plano"></select><button>Matricular</button></form> <div class="lista"><table><thead><tr><th>Id</th><th>Nome</th><th>Telefone</th><th>Código</th></tr></thead><tbody></tbody></table></div></section> <section id="planos"><h2>Planos</h2><div class="lista"><table><thead><tr><th>Plano</th><th>Preço</th><th>Vigência</th><th>Aulas</th></tr></thead><tbody></tbody></table></div></section> <section id="fichas"><h2>Fichas de treino</h2> <form data-acao="ficha-ver"><input name="aluno_id" placeholder="id do aluno" size="8" required><button class="sec">Abrir ficha</button></form> <textarea name="ficha" aria-label="Ficha em JSON" placeholder='{"treinos": [{"nome": "A", "itens": [{"exercicio": "agachamento", "series": 3, "repeticoes": 12}]}]}'></textarea> <button type="button" data-acao="ficha-salvar">Salvar ficha</button></section> <section id="biblioteca"><h2>Biblioteca de exercícios</h2><div class="lista"><table><thead><tr><th>Exercício</th><th>Grupo</th><th>Animação</th></tr></thead><tbody></tbody></table></div></section> <section id="fila-humano"><h2>Atendimento humano</h2><div class="lista"><table><thead><tr><th>#</th><th>Aluno</th><th>Motivo</th><th></th></tr></thead><tbody></tbody></table></div></section> <section id="saida"><h2>Caixa de saída</h2><div class="lista"><table><thead><tr><th>Tipo</th><th>Telefone</th><th>Texto</th><th>Status</th></tr></thead><tbody></tbody></table></div></section> <section id="campanhas"><h2>Campanha</h2> <form data-acao="campanha"><textarea name="texto" required placeholder="Só vai para quem aceitou campanhas."></textarea><button>Enviar campanha</button></form></section> <section id="raiox"><h2>Raio-X do mês</h2> <form data-acao="raiox"><input name="mes" type="month" required><button class="sec">Calcular</button></form><pre></pre></section> </main> <script> (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var tokenEl = $('#token'), diaEl = $('#dia'), geral = $('#geral');
   try { tokenEl.value = sessionStorage.getItem('atende-token') || ''; } catch (e) {}
@@ -157,7 +85,7 @@ pre { white-space: pre-wrap; font-size: .85rem; background: #f5f7f8; padding: .5
     }).catch(function () {});
     api('GET', '/api/exercicios').then(function (j) {
       linhas('#biblioteca', j.exercicios, [function (e) { return e.nome; }, function (e) { return e.grupo; },
-        function (e) { var a = document.createElement('a'); a.href = '/exercicios/' + e.id; a.textContent = e.svg ? 'ver animação' : 'ver passos'; a.target = '_blank'; return a; }]);
+        function (e) { var a = document.createElement('a'); a.href = '/' + e.id; a.textContent = e.svg ? 'ver animação' : 'ver passos'; a.target = '_blank'; return a; }]);
     }).catch(function () {});
     api('GET', '/api/atendimento-humano').then(function (j) {
       linhas('#fila-humano', j.fila, [function (f) { var s = document.createElement('span'); s.textContent = '#' + f.id; if (f.prioridade === 'alta') { s.className = 'alta'; s.textContent += ' ALTA'; } return s; },
@@ -196,7 +124,45 @@ pre { white-space: pre-wrap; font-size: .85rem; background: #f5f7f8; padding: .5
   $('#entrar').addEventListener('click', carregar);
   diaEl.addEventListener('change', carregar);
   if (tokenEl.value) carregar();
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
